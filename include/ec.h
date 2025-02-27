@@ -58,6 +58,8 @@
 #endif 					// end EC_DEV
 
 #define EC_INTER_DEV 0 // Use for intrenal fixes 
+                       //
+#define EC_EMPTY
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -94,6 +96,7 @@
 //#include "ec_syntax.h"
 //#include "ec_bits.h"
 //#include "ec_vector.h"
+
 
 #define EC(TYPE)\
 	EC_VAR(TYPE)\

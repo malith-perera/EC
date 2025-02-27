@@ -545,18 +545,26 @@ EC_LIST_VAR_DROP_FUNCTION_NAME(TYPE)\
 
 
 #define EC_LIST_H(TYPE)\
-	typedef struct EC_LIST_VAR_STRUCT(TYPE) {\
+    EC_EXT_LIST_H(TYPE, EC_EMPTY, EC_EMPTY)
+
+
+#define EC_EXT_LIST_H(TYPE, LIST_MEMBERS, LIST_VAR_MEMBERS)\
+	struct EC_LIST_VAR_STRUCT(TYPE) {\
 		TYPE                            *var;\
 		struct EC_LIST_VAR_STRUCT(TYPE) *next;\
 		struct EC_LIST_VAR_STRUCT(TYPE) *previous;\
-	} EC_LIST_VAR_STRUCT(TYPE);\
+        LIST_VAR_MEMBERS\
+	};\
+    typedef struct EC_LIST_VAR_STRUCT(TYPE) EC_LIST_VAR_STRUCT(TYPE);\
 \
-	typedef struct EC_LIST_STRUCT(TYPE) {\
-		EC_LIST_VAR_STRUCT(TYPE) *first;                    /* first var in the list */\
-		EC_LIST_VAR_STRUCT(TYPE) *last;                     /* last var in the list */\
-		EC_LIST_VAR_STRUCT(TYPE) *list_var;                 /* hold var temporaly in for_list repeatition */\
+	struct EC_LIST_STRUCT(TYPE) {\
+		EC_LIST_VAR_STRUCT(TYPE) *first;            /* first var in the list */\
+		EC_LIST_VAR_STRUCT(TYPE) *last;             /* last var in the list */\
+		EC_LIST_VAR_STRUCT(TYPE) *list_var;         /* hold var temporaly in for_list repeatition */\
+        LIST_MEMBERS                                /* Additional members for list structure */\
 		EC_MEMORY_REF\
-	} EC_LIST_STRUCT(TYPE);\
+	};\
+    typedef struct EC_LIST_STRUCT(TYPE) EC_LIST_STRUCT(TYPE);\
 \
 	EC_LIST_VAR_EXISTANCE_FUNCTION_PROTOTYPE(TYPE)\
 	EC_LIST_FREE_FUNCTION_PROTOTYPE(TYPE)\

@@ -87,15 +87,20 @@ EC_STACK_COPY_FUNCTION_NAME(TYPE)\
 
 
 #define EC_STACK_H(TYPE)\
+    EC_STACK_ADD_H(TYPE, EC_EMPTY, EC_EMPTY)
+
+#define EC_STACK_ADD_H(TYPE, STACK_MEMBERS, STACK_VAR_MEMBERS)\
     typedef struct EC_STACK_VAR_STRUCT(TYPE) {\
         TYPE                                *var;\
         struct EC_STACK_VAR_STRUCT(TYPE)    *next;\
+        STACK_VAR_MEMBERS\
     } EC_STACK_VAR_STRUCT(TYPE);\
 \
     typedef struct EC_STACK_STRUCT(TYPE) {\
         EC_STACK_VAR_STRUCT(TYPE)   *first;\
         TYPE                        *var;\
         EC_STACK_VAR_STRUCT(TYPE)   *stack_var;\
+        STACK_MEMBERS\
         EC_MEMORY_REF\
     } EC_STACK_STRUCT(TYPE);\
 \

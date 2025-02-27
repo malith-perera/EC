@@ -12,8 +12,12 @@
 void
 EC_Debug_Print_Adr (char *msg, void *adr);
 
+#if EC_DEBUG
 #define EC_DEBUG_PRINT_ADR(msg, adr, line)                  \
     printf ("%-7s> %-*s %p\n", "", EC_MSG_WIDTH, msg, adr);
+#else
+#define EC_DEBUG_PRINT_ADR(msg, adr, line)
+#endif
 
 
 size_t

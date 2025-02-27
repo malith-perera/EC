@@ -82,9 +82,13 @@ EC_QUEUE_COPY_FUNCTION_NAME(TYPE)\
 
 
 #define EC_QUEUE_H(TYPE)\
+    EC_QUEUE_ADD_H(TYPE, EC_EMPTY, EC_EMPTY)
+
+#define EC_QUEUE_ADD_H(TYPE, QUEUE_MEMBERS, QUEUE_VAR_MEMBERS)\
     typedef struct EC_QUEUE_VAR_STRUCT(TYPE){\
         TYPE                             *var;\
         struct EC_QUEUE_VAR_STRUCT(TYPE) *next;\
+        QUEUE_VAR_MEMBERS\
     } EC_QUEUE_VAR_STRUCT(TYPE);\
 \
     typedef struct EC_QUEUE_STRUCT(TYPE){\
@@ -92,6 +96,7 @@ EC_QUEUE_COPY_FUNCTION_NAME(TYPE)\
         EC_QUEUE_VAR_STRUCT(TYPE)   *last;\
         TYPE                        *var;\
         EC_QUEUE_VAR_STRUCT(TYPE)   *queue_var;\
+        QUEUE_MEMBERS\
         EC_MEMORY_REF\
     } EC_QUEUE_STRUCT(TYPE);\
 \
