@@ -1,115 +1,147 @@
-#include "ec.h" 
+#ifndef EC_ECS
+#define EC_ECS
 
-#ifndef EC_ECS_H
-#define EC_ECS_H
+#include "ec.h"
+#include <stdlib.h>
+#include <stdint.h>
 
+#define EC_FUNCTION_NAME(PRE, TYPE) PRE##_##TYPE
 
-/*--------*/
-/* Entity */
-/*--------*/
+// Entity
 
-struct Entity {
-    int n; /*number of active entities*/
-    int m; /*number of maximum entities*/
-};
+/*
+typedef struct Entity {
+} Entity;
+*/
 
-typedef struct Entity Entity;
+typedef uint32_t EcEntity;
 
-typedef Entity EntityType;
+EcEntity EC_Entity();
 
-EC_VAR_H(Entity);
-EC_LIST_H(Entity)
-
-
-Entity *
-New_Entity(Entity *entity);
-
-
-EntityList *
-New_Entity_List(EntityList *entity_list, int n, int M);
+// Component
+typedef struct {
+    int* sparse;
+    int* dense;
+    int capacity;
+    int count; // active components count
+} SparseSet;
 
 
-/*-----------*/
-/* Component */
-/*-----------*/
+void init_component(SparseSet* set, int capacity);
+void sparse_set_add(SparseSet* set, int entity_id);
+void sparse_set_remove(SparseSet* set, int entity_id);
+int sparse_get_index(SparseSet* set, int entity_id);
 
-#define EC_COMPONENT_LIST_MEMBERS\
-    int n; /* active number of entities in a component type */\
-    int m; /* maximum number of entities in a component type */
+#define Init_Component(TYPE, size)\
+if(components##TYPE != NULL) {\
+    init_component(&set##TYPE, size);\
+} \
+else {\
+    set##TYPE.count = 0;\
+    set##TYPE.capacity = size;\
+    set##TYPE.sparse = malloc(size * sizeof(int));\
+    set##TYPE.dense = malloc(size * sizeof(int));\
+}
 
-#define EC_COMPONENT_LIST_VAR_MEMBERS\
-    int m; /* maximum number of entities in component array */
+#define EC_REGISTER_COMPONENT_H(TYPE)\
+void EC_FUNCTION_NAME(Register, TYPE)\
+(\
+    int entity_id\
+)
 
-#define New_Component_H(component, array)\
-    extern int ecN##array;\
-    extern int ecM##array;\
-    extern component *array;\
-    EC_VAR_H(component)\
-    EC_EXT_LIST_H(component, EC_COMPONENT_LIST_MEMBERS, EC_COMPONENT_LIST_VAR_MEMBERS)\
-    extern component##List *list##component
+#define EC_REGISTER_COMPONENT_C(TYPE)\
+EC_REGISTER_COMPONENT_H(TYPE)\
+{\
+    sparse_set_add(&set##TYPE, entity_id);\
+    count##TYPE++;\
+}
+
+#define EC_ALLOC_COMPONENT_H(TYPE)\
+void EC_FUNCTION_NAME(Alloc, TYPE)()
+
+#define EC_ALLOC_COMPONENT_C(TYPE)\
+EC_ALLOC_COMPONENT_H(TYPE)\
+{\
+    TYPE* newArrayComponent = realloc(components##TYPE, (count##TYPE) * sizeof(TYPE));\
+    if(newArrayComponent != NULL) {components##TYPE = newArrayComponent;}\
+}
+
+#define EC_SET_COMPONENT_H(TYPE)\
+void EC_FUNCTION_NAME(Set, TYPE)\
+(\
+    int entity_id,\
+    TYPE component_values\
+)
+
+#define EC_SET_COMPONENT_C(TYPE)\
+EC_SET_COMPONENT_H(TYPE)\
+{\
+    int index = sparse_get_index(&set##TYPE, entity_id);\
+    memcpy(&components##TYPE[index], &component_values, sizeof(TYPE));\
+}
+
+#define EC_ADD_COMPONENT_H(TYPE)\
+void EC_FUNCTION_NAME(Add, TYPE)\
+(\
+    int entity_id,\
+    TYPE component_values\
+)
+
+#define EC_ADD_COMPONENT_C(TYPE)\
+EC_ADD_COMPONENT_H(TYPE)\
+{\
+    Init_Component(TYPE, 1024);\
+    EC_FUNCTION_NAME(Register, TYPE)(entity_id);\
+    EC_FUNCTION_NAME(Alloc, TYPE)();\
+    EC_FUNCTION_NAME(Set, TYPE)(entity_id, component_values);\
+}
+
+#define EC_GET_COMPONENT_H(TYPE)\
+TYPE* EC_FUNCTION_NAME(Get, TYPE)\
+(\
+    int entity_id\
+)
+
+#define EC_GET_COMPONENT_C(TYPE)\
+EC_GET_COMPONENT_H(TYPE)\
+{\
+    int index = set##TYPE.sparse[entity_id];\
+    if (index >= set##TYPE.count){\
+        return NULL;\
+    }\
+    return &components##TYPE[index];\
+}
+
+#define EC_FREE_COMPONENT_H(TYPE) \
+void EC_FUNCTION_NAME(Free, TYPE)()
+
+#define EC_FREE_COMPONENT_C(TYPE) \
+EC_FREE_COMPONENT_H(TYPE)\
+{\
+    free(set##TYPE.sparse);\
+    free(set##TYPE.dense);\
+    free(components##TYPE);\
+}
 
 
-#define New_Component(component, array)\
-    int ecN##array;\
-    int ecM##array;\
-    component *array;\
-    EC_VAR_C(component)\
-    EC_LIST_C(component);\
-    component##List *list##component
+#define EC_COMPONENT_H(TYPE)\
+static SparseSet set##TYPE;\
+static TYPE* components##TYPE = NULL;\
+static int count##TYPE = 0;\
+\
+EC_REGISTER_COMPONENT_H(TYPE);\
+EC_ALLOC_COMPONENT_H(TYPE);\
+EC_SET_COMPONENT_H(TYPE);\
+EC_ADD_COMPONENT_H(TYPE);\
+EC_GET_COMPONENT_H(TYPE);\
+EC_FREE_COMPONENT_H(TYPE);
 
+#define EC_COMPONENT_C(TYPE)\
+EC_REGISTER_COMPONENT_C(TYPE)\
+EC_ALLOC_COMPONENT_C(TYPE)\
+EC_SET_COMPONENT_C(TYPE)\
+EC_ADD_COMPONENT_C(TYPE)\
+EC_GET_COMPONENT_C(TYPE)\
+EC_FREE_COMPONENT_C(TYPE)
 
-/*------------------*/
-/* Entity Component */
-/*------------------*/
-
-#define EC_LIST_ENTITY_COMPONENT_MEMBERS EC_EMPTY
-
-#define EC_LIST_ENTITY_COMPONENT_VAR_MEMBERS\
-    int m; /* for maximum number of entities */
-
-
-struct EntityComponent {
-    int I;
-    void *array;
-};
-
-typedef struct EntityComponent EntityComponent;
-
-EC_VAR_H(EntityComponent)
-EC_EXT_LIST_H(EntityComponent, EC_LIST_ENTITY_COMPONENT_MEMBERS, EC_LIST_ENTITY_COMPONENT_VAR_MEMBERS)
-
-
-#define EC_Get(component, entity_component, entity_id)\
-    &(*(component **) entity_component##component.array)[entity_component##component.I + entity_id]
-
-
-#define Entity_Component_H(entity, component)\
-    extern EntityComponent *entity##component##List;\
-    extern EntityComponent entity##component
-
-#define Entity_Component(entity, component)\
-    EntityComponent *entity##component##List;\
-    EntityComponent entity##component
-
-
-#define Free_Component(array)\
-    ({\
-        if(array != NULL) {\
-            free(array);\
-            array = NULL;\
-        }\
-    })
-
-
-#define Assign(entity, arr, entity_component)\
-    entity_component.I = ecN##arr;\
-    entity_component.array = &arr;\
-    ecN##arr += entity->n;\
-    ecM##arr += entity->m
-
-
-#define Allocate(component, array)\
-    array = (component*) malloc(sizeof(component) * ecM##array);
-
-
-#endif // EC_ECS_H
+#endif // EC_ECS

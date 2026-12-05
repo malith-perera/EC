@@ -1,0 +1,5 @@
+EcEntity                Struct/Type
+playerPosition          Variable
+EC_Create_Entity()      Global Function
+ec_create_entity()      Local Function
+EC_ENTITY               macro
