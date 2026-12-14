@@ -2,6 +2,7 @@
 #define _EC_STACK_H_
 
 #include "ec_var.h"
+#include "ec_macro.h"
 
 #include <stdio.h>
 
@@ -13,14 +14,14 @@
         ec_var = stack->stack_var != NULL ? stack->stack_var->var: NULL)
 
 /* Function name macros */
-#define EC_STACK_VAR_FREE_FUNCTION(TYPE)   EC_CONCAT(TYPE, _Stack_Var_Free)
-#define EC_STACK_FREE_FUNCTION(TYPE)       EC_CONCAT(TYPE, _Stack_Free)
-#define EC_STACK_NEW_FUNCTION(TYPE)        EC_CONCAT(TYPE, _Stack)
-#define EC_STACK_NEW_VAR_FUNCTION(TYPE)    EC_CONCAT(TYPE, _Stack_Var)
-#define EC_STACK_COPY_FUNCTION(TYPE)       EC_CONCAT(TYPE, _Stack_Copy)
+#define EC_STACK_FREE_FUNCTION(TYPE)       EC_CONCAT(Free_Stack, TYPE)
+#define EC_STACK_VAR_FREE_FUNCTION(TYPE)   EC_CONCAT(Free_Stack_Var, TYPE)
+#define EC_STACK_NEW_FUNCTION(TYPE)        EC_CONCAT(Stack_, TYPE)
+#define EC_STACK_NEW_VAR_FUNCTION(TYPE)    EC_CONCAT(Stack_Var, TYPE)
+#define EC_STACK_COPY_FUNCTION(TYPE)       EC_CONCAT(Copy_Stack_, TYPE)
 
-#define EC_STACK_PUSH_FUNCTION(TYPE)       EC_CONCAT(TYPE, _Push)
-#define EC_STACK_POP_FUNCTION(TYPE)        EC_CONCAT(TYPE, _Pop)
+#define EC_STACK_PUSH_FUNCTION(TYPE)       EC_CONCAT(Push_, TYPE)
+#define EC_STACK_POP_FUNCTION(TYPE)        EC_CONCAT(Pop_, TYPE)
 #define EC_STACK_SORT_FUNCTION(TYPE, SW)   EC_CONCAT4(Sort_, TYPE, _Stack_With_, SW)
 
 /* Structure macros */
