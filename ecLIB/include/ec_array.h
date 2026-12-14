@@ -20,6 +20,7 @@
     ec_array.length = len;\
     EC_CONCAT(type, Array) * const array = &ec_array;
    
+
 /* Function name macros */
 #define EC_ARRAY_FREE_FUNCTION(TYPE)        EC_CONCAT3(Free_, TYPE, _Array) // memory Free
 #define EC_ARRAY_UNLOCK_FUNCTION(TYPE)      EC_CONCAT3(Unlock_, TYPE, _Array)
@@ -401,8 +402,7 @@
     EC_ARRAY_MIN_C(TYPE, SW)
 
 
-/*
- * not implemented yet
+// Function prototypes for ec_array.c file
 
 // reverse int array
 
@@ -414,8 +414,8 @@ Int_Array_Reverse
 );
 
 
-int*
-Int_Array_Search
+int *
+Search_Int_Array
 (
     int *array,
     int array_length,
@@ -425,7 +425,7 @@ Int_Array_Search
 
 
 int
-Int_Sorted_Array_Search
+Search_Sorted_Int_Array
 (
     int *array,
     int array_length,
@@ -434,7 +434,7 @@ Int_Sorted_Array_Search
 
 // find maximum number in an integer array
 int
-Int_Array_Max
+Find_Max_Int_Array
 (
     int *array,
     int array_length
@@ -443,12 +443,10 @@ Int_Array_Max
 
 // find minimum number in an integer array
 int
-Int_Array_Min
+Find_Min_Int_Array
 (
     int *array,
     int array_length
 );
-
-*/
 
 #endif // _EC_ARRAY_H_

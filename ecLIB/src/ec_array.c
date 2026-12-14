@@ -1,5 +1,7 @@
 #include "ec_array.h"
 
+#include <stdio.h>
+
 /* Todo
  * binary search
  * reverse array
@@ -10,7 +12,7 @@
 /* reverse int array */
 
 void
-Int_Array_Reverse
+Reverse_Int_Array
 (
     int  *array,
     int  array_count
