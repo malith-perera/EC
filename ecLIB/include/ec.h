@@ -24,8 +24,8 @@
  Also uses more spaces to minimize headaches. :)
 */
 
-#ifndef EC_H_
-#define EC_H_
+#ifndef _EC_H_
+#define _EC_H_
 
 /* Development stage debuging */
 
