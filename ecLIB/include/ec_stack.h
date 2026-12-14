@@ -1,5 +1,5 @@
-#ifndef __EC_STACK_H__
-#define __EC_STACK_H__
+#ifndef _EC_STACK_H_
+#define _EC_STACK_H_
 
 #include "ec_var.h"
 
@@ -14,15 +14,15 @@
 
 
 /* Function name macros */
-#define EC_STACK_VAR_FREE_FUNCTION_NAME(TYPE)           EC_CONCAT(TYPE, _Stack_Var_Free)
-#define EC_STACK_FREE_FUNCTION_NAME(TYPE)               EC_CONCAT(TYPE, _Stack_Free)
-#define EC_STACK_NEW_FUNCTION_NAME(TYPE)                EC_CONCAT(TYPE, _Stack)
-#define EC_STACK_NEW_VAR_FUNCTION_NAME(TYPE)            EC_CONCAT(TYPE, _Stack_Var)
-#define EC_STACK_COPY_FUNCTION_NAME(TYPE)               EC_CONCAT(TYPE, _Stack_Copy)
+#define EC_STACK_VAR_FREE_FUNCTION(TYPE)   EC_CONCAT(TYPE, _Stack_Var_Free)
+#define EC_STACK_FREE_FUNCTION(TYPE)       EC_CONCAT(TYPE, _Stack_Free)
+#define EC_STACK_NEW_FUNCTION(TYPE)        EC_CONCAT(TYPE, _Stack)
+#define EC_STACK_NEW_VAR_FUNCTION(TYPE)    EC_CONCAT(TYPE, _Stack_Var)
+#define EC_STACK_COPY_FUNCTION(TYPE)       EC_CONCAT(TYPE, _Stack_Copy)
 
-#define EC_STACK_PUSH_FUNCTION_NAME(TYPE)               EC_CONCAT(TYPE, _Push)
-#define EC_STACK_POP_FUNCTION_NAME(TYPE)                EC_CONCAT(TYPE, _Pop)
-#define EC_STACK_SORT_FUNCTION_NAME(TYPE, SW)           EC_CONCAT4(Sort_, TYPE, _Stack_With_, SW)
+#define EC_STACK_PUSH_FUNCTION(TYPE)       EC_CONCAT(TYPE, _Push)
+#define EC_STACK_POP_FUNCTION(TYPE)        EC_CONCAT(TYPE, _Pop)
+#define EC_STACK_SORT_FUNCTION(TYPE, SW)   EC_CONCAT4(Sort_, TYPE, _Stack_With_, SW)
 
 /* Structure macros */
 // defined in ec_memory.h
@@ -35,54 +35,54 @@
 
 /* Function prototype macros */
 
-#define EC_STACK_VAR_FREE_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_VAR_FREE_H(TYPE)\
 void \
-EC_STACK_VAR_FREE_FUNCTION_NAME(TYPE)\
+EC_STACK_VAR_FREE_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE) *stack\
 );
 
 
-#define EC_STACK_FREE_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_FREE_H(TYPE)\
 void \
-EC_STACK_FREE_FUNCTION_NAME(TYPE)\
+EC_STACK_FREE_FUNCTION(TYPE)\
 (\
     void *var\
 );
 
 
-#define EC_STACK_NEW_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_NEW_H(TYPE)\
 EC_STACK_STRUCT(TYPE) *\
-EC_STACK_NEW_FUNCTION_NAME(TYPE)\
+EC_STACK_NEW_FUNCTION(TYPE)\
 ();
 
 
-#define EC_STACK_NEW_VAR_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_NEW_VAR_H(TYPE)\
 EC_STACK_VAR_STRUCT(TYPE) *\
-EC_STACK_NEW_VAR_FUNCTION_NAME(TYPE)\
+EC_STACK_NEW_VAR_FUNCTION(TYPE)\
 ();
 
 
-#define EC_STACK_PUSH_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_PUSH_H(TYPE)\
 void \
-EC_STACK_PUSH_FUNCTION_NAME(TYPE)\
+EC_STACK_PUSH_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE)   *stack,\
     TYPE                    *var\
 );
 
 
-#define EC_STACK_POP_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_POP_H(TYPE)\
 EC_STACK_VAR_STRUCT(TYPE) *\
-EC_STACK_POP_FUNCTION_NAME(TYPE)\
+EC_STACK_POP_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE) *stack\
 );
 
 
-#define EC_STACK_COPY_FUNCTION_PROTOTYPE(TYPE)\
+#define EC_STACK_COPY_H(TYPE)\
 EC_STACK_STRUCT(TYPE) *\
-EC_STACK_COPY_FUNCTION_NAME(TYPE)\
+EC_STACK_COPY_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE) *stack\
 );
@@ -106,19 +106,19 @@ EC_STACK_COPY_FUNCTION_NAME(TYPE)\
         EC_MEMORY_REF\
     } EC_STACK_STRUCT(TYPE);\
 \
-    EC_STACK_VAR_FREE_FUNCTION_PROTOTYPE(TYPE)\
-    EC_STACK_FREE_FUNCTION_PROTOTYPE(TYPE)\
-    EC_STACK_NEW_FUNCTION_PROTOTYPE(TYPE)\
-    EC_STACK_NEW_VAR_FUNCTION_PROTOTYPE(TYPE)\
-    EC_STACK_PUSH_FUNCTION_PROTOTYPE(TYPE)\
-    EC_STACK_POP_FUNCTION_PROTOTYPE(TYPE)\
-    EC_STACK_COPY_FUNCTION_PROTOTYPE(TYPE)
+    EC_STACK_VAR_FREE_H(TYPE)\
+    EC_STACK_FREE_H(TYPE)\
+    EC_STACK_NEW_H(TYPE)\
+    EC_STACK_NEW_VAR_H(TYPE)\
+    EC_STACK_PUSH_H(TYPE)\
+    EC_STACK_POP_H(TYPE)\
+    EC_STACK_COPY_H(TYPE)
 
 
 /* Function macros */
-#define EC_STACK_VAR_FREE_FUNCTION(TYPE)\
+#define EC_STACK_VAR_FREE_C(TYPE)\
 void \
-EC_STACK_VAR_FREE_FUNCTION_NAME(TYPE)\
+EC_STACK_VAR_FREE_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE) *stack\
 )\
@@ -134,9 +134,9 @@ EC_STACK_VAR_FREE_FUNCTION_NAME(TYPE)\
 
 
 /******* stack free functions not finished yet */
-#define EC_STACK_FREE_FUNCTION(TYPE)\
+#define EC_STACK_FREE_C(TYPE)\
 void \
-EC_STACK_FREE_FUNCTION_NAME(TYPE)\
+EC_STACK_FREE_FUNCTION(TYPE)\
 (\
     void *stack\
 )\
@@ -145,9 +145,9 @@ EC_STACK_FREE_FUNCTION_NAME(TYPE)\
 }
 
 
-#define EC_STACK_NEW_FUNCTION(TYPE)\
+#define EC_STACK_NEW_C(TYPE)\
 EC_STACK_STRUCT(TYPE) *\
-EC_STACK_NEW_FUNCTION_NAME(TYPE)\
+EC_STACK_NEW_FUNCTION(TYPE)\
 ()\
 {\
     EC_VAR_CREATE(EC_STACK_STRUCT(TYPE), new_stack, __LINE__)  /*TYPE *var is in this macro in ec_var.h*/\
@@ -160,18 +160,18 @@ EC_STACK_NEW_FUNCTION_NAME(TYPE)\
 
 
 /* New Stack Variable Method */
-#define EC_STACK_NEW_VAR_FUNCTION(TYPE)\
+#define EC_STACK_NEW_VAR_C(TYPE)\
 EC_STACK_VAR_STRUCT(TYPE) *\
-EC_STACK_NEW_VAR_FUNCTION_NAME(TYPE)\
+EC_STACK_NEW_VAR_FUNCTION(TYPE)\
 ()\
 {\
 \
 }
 
 
-#define EC_STACK_PUSH_FUNCTION(TYPE)\
+#define EC_STACK_PUSH_C(TYPE)\
 void \
-EC_STACK_PUSH_FUNCTION_NAME(TYPE)\
+EC_STACK_PUSH_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE)   *stack,\
     TYPE                    *var\
@@ -184,9 +184,9 @@ EC_STACK_PUSH_FUNCTION_NAME(TYPE)\
 }
 
 
-#define EC_STACK_POP_FUNCTION(TYPE)\
+#define EC_STACK_POP_C(TYPE)\
 EC_STACK_VAR_STRUCT(TYPE) *\
-EC_STACK_POP_FUNCTION_NAME(TYPE)\
+EC_STACK_POP_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE) *stack\
 )\
@@ -204,27 +204,27 @@ EC_STACK_POP_FUNCTION_NAME(TYPE)\
 
 
 // Copy stack
-#define EC_STACK_COPY_FUNCTION(TYPE)\
+#define EC_STACK_COPY_C(TYPE)\
 EC_STACK_STRUCT(TYPE) *\
-EC_STACK_COPY_FUNCTION_NAME(TYPE)\
+EC_STACK_COPY_FUNCTION(TYPE)\
 (\
     EC_STACK_STRUCT(TYPE) *stack\
 )\
 {\
-    EC_STACK_STRUCT(TYPE) *stack_copy = EC_STACK_NEW_FUNCTION_NAME(TYPE)();\
-    EC_STACK_STRUCT(TYPE) *stack_temp = EC_STACK_NEW_FUNCTION_NAME(TYPE)();\
+    EC_STACK_STRUCT(TYPE) *stack_copy = EC_STACK_NEW_FUNCTION(TYPE)();\
+    EC_STACK_STRUCT(TYPE) *stack_temp = EC_STACK_NEW_FUNCTION(TYPE)();\
 \
     EC_STACK_VAR_STRUCT(TYPE) *var;\
 \
     TYPE *ec_var;\
     for_stack(stack, ec_var)\
     {\
-        EC_STACK_PUSH_FUNCTION_NAME(TYPE)(stack_temp, ec_var);\
+        EC_STACK_PUSH_FUNCTION(TYPE)(stack_temp, ec_var);\
     }\
 \
     for_stack(stack_temp, ec_var)\
     {\
-        EC_STACK_PUSH_FUNCTION_NAME(TYPE)(stack_copy, ec_var);\
+        EC_STACK_PUSH_FUNCTION(TYPE)(stack_copy, ec_var);\
     }\
 \
     return stack_copy;\
@@ -232,20 +232,20 @@ EC_STACK_COPY_FUNCTION_NAME(TYPE)\
 
 
 #define EC_STACK_C(TYPE)\
-    EC_STACK_VAR_FREE_FUNCTION(TYPE)\
-    EC_STACK_FREE_FUNCTION(TYPE)\
-    EC_STACK_NEW_FUNCTION(TYPE)\
-    EC_STACK_NEW_VAR_FUNCTION(TYPE)\
-    EC_STACK_PUSH_FUNCTION(TYPE)\
-    EC_STACK_POP_FUNCTION(TYPE)\
-    EC_STACK_COPY_FUNCTION(TYPE)
+    EC_STACK_VAR_FREE_C(TYPE)\
+    EC_STACK_FREE_C(TYPE)\
+    EC_STACK_NEW_C(TYPE)\
+    EC_STACK_NEW_VAR_C(TYPE)\
+    EC_STACK_PUSH_C(TYPE)\
+    EC_STACK_POP_C(TYPE)\
+    EC_STACK_COPY_C(TYPE)
 
 
 #define EC_STACK(TYPE)\
 	EC_STACK_H(TYPE)\
 	EC_STACK_C(TYPE)
 
-#endif // __EC_STACK_H__
+#endif // _EC_STACK_H_
 
 
 /*-------------------------------------------------------------------------------------*
@@ -253,7 +253,7 @@ EC_STACK_COPY_FUNCTION_NAME(TYPE)\
  *=====================================================================================*/
 
 //void
-//EC_STACK_DROP_FUNCTION_NAME(TYPE)
+//EC_STACK_DROP_FUNCTION(TYPE)
 //(
     //EC_STACK_STRUCT(TYPE) *list,
     //EC_STACK_VAR_STRUCT(TYPE) *item
@@ -288,13 +288,13 @@ EC_STACK_COPY_FUNCTION_NAME(TYPE)\
  *=====================================================================================*/
 
 //void
-//EC_STACK_FREE_VAR_FUNCTION_NAME(TYPE)
+//EC_STACK_FREE_VAR_FUNCTION(TYPE)
 //(
     //EC_STACK_STRUCT(TYPE) *list,
     //EC_STACK_VAR_STRUCT(TYPE) *item
 //)
 //{
-    //EC_STACK_DROP_FUNCTION_NAME(TYPE) (list, item);
+    //EC_STACK_DROP_FUNCTION(TYPE) (list, item);
     //free (item);
 //}
 
@@ -304,7 +304,7 @@ EC_STACK_COPY_FUNCTION_NAME(TYPE)\
  *=====================================================================================*/
 
 /*void*/
-//EC_STACK_FREE_STACK_FUNCTION_NAME(TYPE)
+//EC_STACK_FREE_STACK_FUNCTION(TYPE)
 //(
   //void *list_ptr
 //)
