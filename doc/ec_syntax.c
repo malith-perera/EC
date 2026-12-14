@@ -71,5 +71,5 @@ Free_Player()
 Set_Position()
 
 Free_Position()
-Free_PositionArray()
-Free_PositionList()
+Free_Position_Array()
+Free_Position_List()
