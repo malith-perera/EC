@@ -58,7 +58,7 @@ EC_Dir_Get_Content(char *base_path)
             strcpy(name_dir_file->name, dp->d_name);
             name_dir_file->modified_time = EC_File_Modified_Time(dir_path);
                 
-            DirContent_Append(dir_content_list, name_dir_file);
+            Append_DirContent(dir_content_list, name_dir_file);
 
             EC_Dir_Get_Content(dir_path);
         }

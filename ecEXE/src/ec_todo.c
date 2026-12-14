@@ -638,7 +638,7 @@ EC_Todo_Change_Position(char *argv[])
 
     TodoList *list = Todo_List();
 
-    if( old_pos != 0 && new_pos != 0)
+    if(old_pos != 0 && new_pos != 0)
     {
         // Open file in write mode
         fptr= fopen(".ec/todo", "r");
@@ -684,7 +684,7 @@ EC_Todo_Change_Position(char *argv[])
                         Todo *td = New_Todo();
                         strcpy(td->task, task);
                         strcpy(td->options, options);
-                        Todo_Append(list, td);
+                        Append_Todo(list, td);
                     }
                 }
             }

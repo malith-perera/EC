@@ -8,7 +8,7 @@
 
 #define EC_VAR_DEBUG 1
 
-/* Function name macros */
+// Function name macros
 #define EC_VAR_NEW_FUNCTION(TYPE)      EC_CONCAT(New_, TYPE)
 #define EC_VAR_FREE_FUNCTION(TYPE)     EC_CONCAT(Free_, TYPE)
 #define EC_VAR_CLONE_FUNCTION(TYPE)    EC_CONCAT(Clone, TYPE)
