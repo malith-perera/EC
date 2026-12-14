@@ -1,26 +1,11 @@
 #!/bin/bash
 
-if [ -d ".ec/build" ]
+if [ -d "build" ]
 then
-  cd .ec/build
+  cd build
 else
-  mkdir .ec/build
-  cd .ec/build
-fi
-
-if [ -f ".ec/build/ec" ]
-then
-  rm -f build/ec
-fi
-
-if [ -f ".ec/build/libEC.so" ]
-then
-  rm -f build/libEC.so
-fi
-
-if [ -f ".ec/build/test" ]
-then
-  rm -f build/test
+  mkdir build
+  cd build
 fi
 
 cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug .. #Release #Debug
@@ -29,17 +14,34 @@ make -j${nproc}
 
 cd ..
 
-if [ -f "build/libEC.so" ]
-then
-  mv -f build/libEC.so ../libEC.so
-fi
-
 if [ -f "build/ec" ]
 then
-  mv -f build/ec ../ec
+    cp build/ec bin/
 fi
 
 if [ -f "build/ec_test" ]
 then
-  mv -f build/ec_test ../ec_test
+    cp build/ec_test bin/
+fi
+
+if [ -f "build/libEC.so" ]
+then
+    cp build/libEC.so lib/
+fi
+
+EXECUTABLE_PATH=bin/ec
+LINK_PATH=ec
+
+
+if [ ! -f "ec" ]
+then
+    ln -s $EXECUTABLE_PATH $LINK_PATH
+fi
+
+EXECUTABLE_PATH=bin/ec_test
+LINK_PATH=ec_test
+
+if [ ! -f "ec_test" ]
+then
+    ln -s $EXECUTABLE_PATH $LINK_PATH
 fi

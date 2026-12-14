@@ -1,0 +1,5 @@
+
+// to change all name in a folder
+
+:args **/*.c
+:argdo %s/function_name/new_function_name/g | update
