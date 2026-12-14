@@ -13,12 +13,15 @@
         stack->stack_var = stack->stack_var != NULL ? stack->stack_var->next: NULL,\
         ec_var = stack->stack_var != NULL ? stack->stack_var->var: NULL)
 
+/*----------------------*/
 /* Function name macros */
-#define EC_STACK_FREE_FUNCTION(TYPE)       EC_CONCAT(Free_Stack, TYPE)
-#define EC_STACK_VAR_FREE_FUNCTION(TYPE)   EC_CONCAT(Free_Stack_Var, TYPE)
-#define EC_STACK_NEW_FUNCTION(TYPE)        EC_CONCAT(Stack_, TYPE)
-#define EC_STACK_NEW_VAR_FUNCTION(TYPE)    EC_CONCAT(Stack_Var, TYPE)
-#define EC_STACK_COPY_FUNCTION(TYPE)       EC_CONCAT(Copy_Stack_, TYPE)
+/*----------------------*/
+
+#define EC_STACK_FREE_FUNCTION(TYPE)       EC_CONCAT3(Free_, TYPE, _Stack)
+#define EC_STACK_VAR_FREE_FUNCTION(TYPE)   EC_CONCAT3(Free_, TYPE, _StackVar)
+#define EC_STACK_NEW_FUNCTION(TYPE)        EC_CONCAT3(New_, TYPE, _Stack)
+#define EC_STACK_NEW_VAR_FUNCTION(TYPE)    EC_CONCAT2(TYPE, _StackVar)
+#define EC_STACK_COPY_FUNCTION(TYPE)       EC_CONCAT3(Copy_, TYPE, _Stack)
 
 #define EC_STACK_PUSH_FUNCTION(TYPE)       EC_CONCAT(Push_, TYPE)
 #define EC_STACK_POP_FUNCTION(TYPE)        EC_CONCAT(Pop_, TYPE)
