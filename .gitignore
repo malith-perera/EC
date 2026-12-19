@@ -6,3 +6,4 @@ deps
 *.key
 user_current
 dev/
+build/*
