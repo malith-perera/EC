@@ -19,14 +19,19 @@ then
     cp build/ec bin/
 fi
 
-if [ -f "build/ec_test" ]
+if [ -f "build/test_ec" ]
 then
-    cp build/ec_test bin/
+    cp build/test_ec bin/
 fi
 
-if [ -f "build/libEC.so" ]
+if [ -f "build/libec.so" ]
 then
-    cp build/libEC.so lib/
+    cp build/libec.so lib/
+fi
+
+if [ -f "build/libectest.so" ]
+then
+    cp build/libectest.so lib/
 fi
 
 EXECUTABLE_PATH=bin/ec
@@ -38,10 +43,10 @@ then
     ln -s $EXECUTABLE_PATH $LINK_PATH
 fi
 
-EXECUTABLE_PATH=bin/ec_test
-LINK_PATH=ec_test
+EXECUTABLE_PATH=bin/test_ec
+LINK_PATH=test_ec
 
-if [ ! -f "ec_test" ]
+if [ ! -f "test_ec" ]
 then
     ln -s $EXECUTABLE_PATH $LINK_PATH
 fi
