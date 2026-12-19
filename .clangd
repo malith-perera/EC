@@ -1,0 +1,6 @@
+CompileFlags:
+  Remove:
+    - "-fno-*"
+    - "-fconserve-stack"
+  Add:
+    - "-Wall"
