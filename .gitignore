@@ -1,14 +1,8 @@
-build/
-*.vim
 *.swp
 *.swo
 *.md.backup
 *.tmp
-libEC.so
-/ec
-test
 deps
 *.key
 user_current
-vim/
 dev/
